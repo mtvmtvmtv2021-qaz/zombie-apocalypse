@@ -408,8 +408,9 @@ const DIFF={
  normal:{n:'普通',zHp:1,zDmg:1,zCount:1,loot:1,boss:1,raid:1},
  hard:{n:'難しい',zHp:1.4,zDmg:1.4,zCount:1.3,loot:.8,boss:1.4,raid:1.4},
  nightmare:{n:'超難しい',zHp:2,zDmg:1.9,zCount:1.6,loot:.6,boss:2,raid:1.9},
+ ultra:{n:'超超難しい',zHp:3,zDmg:2.8,zCount:2.2,loot:.45,boss:3,raid:2.6,spd:1.25,det:1.35,cap:120},
 };
-const DIFF_KEYS=['easy','normal','hard','nightmare'];
+const DIFF_KEYS=['easy','normal','hard','nightmare','ultra'];
 
 const BTYPES={
  house:{n:'民家',roof:'#6b3b2e',fl:T.FLOOR,kinds:['box','fridge','desk']},
@@ -880,7 +881,7 @@ function gday(){return Math.floor(G.time/1440)+1}
 function ghour(){return (G.time/60)%24}
 function isNight(){const h=ghour();return h>=19||h<5}
 function spawnZ(type,x,y,o={}){const t=ZT[type];const dd=DF();const dm=1+Math.min(1.2,(gday()-1)*0.035)+(G.cleared?0.4:0);
- const z={id:uid(),type,x,y,r:t.r,hp:t.hp*dd.zHp*dm,maxHp:1,spd:t.spd*(0.88+rand()*0.24),dmg:t.dmg*dd.zDmg*(1+(dm-1)*0.5),det:t.det,state:o.state||'idle',tgt:o.tgt||null,tx:x,ty:y,wt:0,wa:rand()*6.28,atkCd:0,face:rand()*6.28,anim:rand()*10,think:rand()*.3,lost:0,kx:0,ky:0,flash:0,raid:!!o.raid,ev:o.ev||null,armor:t.armor||0,cd1:1+rand()*2,cd2:0,fuse:-1,dash:0,scale:t.scale||1,los:false};
+ const z={id:uid(),type,x,y,r:t.r,hp:t.hp*dd.zHp*dm,maxHp:1,spd:t.spd*(0.88+rand()*0.24)*(dd.spd||1),dmg:t.dmg*dd.zDmg*(1+(dm-1)*0.5),det:t.det*(dd.det||1),state:o.state||'idle',tgt:o.tgt||null,tx:x,ty:y,wt:0,wa:rand()*6.28,atkCd:0,face:rand()*6.28,anim:rand()*10,think:rand()*.3,lost:0,kx:0,ky:0,flash:0,raid:!!o.raid,ev:o.ev||null,armor:t.armor||0,cd1:1+rand()*2,cd2:0,fuse:-1,dash:0,scale:t.scale||1,los:false};
  z.maxHp=z.hp;G.zs.push(z);return z}
 function detMul(){let m=isNight()?1.15:1;const w=G.wx.type;if(w==='rain')m*=0.85;else if(w==='storm')m*=0.8;else if(w==='snow')m*=0.9;return m}
 function zThink(z){const dm=detMul();const p=G.p;const fly=p.veh&&VEH[p.veh.k].fly;let best=null,bd=1e9;
@@ -1297,7 +1298,7 @@ function initialZombies(){const p=G.p;let n=0;for(let i=0;i<200&&n<14;i++){const
 // ---------- 出現・消滅 ----------
 function spawner(dt){G.spT-=dt;if(G.spT>0)return;G.spT=0.8;const p=G.p;if(p.veh&&VEH[p.veh.k].fly)return;const A=AREAS[areaAtPx(p.x,p.y)];
  let mul=A.dens*DF().zCount*(isNight()?1.8:1)*(G.wx.type==='storm'?1.2:1)*(G.cleared?1.2:1);if(inBase(p.x,p.y))mul*=0.45;if(G.boss)mul*=0.5;
- const want=Math.min(85,Math.round(16*mul));const cur=G.zs.filter(z=>!z.dead&&!z.boss&&!z.raid&&!z.ev).length;if(cur>=want)return;
+ const want=Math.min(DF().cap||85,Math.round(16*mul));const cur=G.zs.filter(z=>!z.dead&&!z.boss&&!z.raid&&!z.ev).length;if(cur>=want)return;
  const n=Math.min(want-cur,isNight()&&rand()<0.3?4:ri(1,2));for(let i=0;i<n;i++)for(let t=0;t<8;t++){const a=rand()*6.283,r=300+rand()*150;const x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;if(x<40||y<40||x>MW*TS-40||y>MH*TS-40||!walkable(x,y,6)||inBase(x,y))continue;
   let ty=wpick(AREAS[areaAtPx(x,y)].z);if(G.cleared&&rand()<0.15)ty='mutant';spawnZ(ty,x,y);break}}
 function bossCheck(){if(G.boss&&!G.boss.dead)return;G.boss=null;const p=G.p;
@@ -2001,7 +2002,7 @@ function rowsFor(){const p=G?G.p:null;const R=[];let title='',help='',extra='';
  else if(tab==='settings'){title='設定';const dk=G?G.diff:S.diff;
   R.push({l:'BGM音量',r:Math.round(S.bgm*100)+'%',d:'［Enter］上げる　［X］下げる',act:()=>{S.bgm=Math.round(((S.bgm+0.1)%1.1)*10)/10;AU.applyVol();saveSettings()},alt:()=>{S.bgm=Math.max(0,Math.round((S.bgm-0.1)*10)/10);AU.applyVol();saveSettings()}});
   R.push({l:'効果音量',r:Math.round(S.sfx*100)+'%',d:'［Enter］上げる　［X］下げる',act:()=>{S.sfx=Math.round(((S.sfx+0.1)%1.1)*10)/10;AU.applyVol();saveSettings();sfx('pistol')},alt:()=>{S.sfx=Math.max(0,Math.round((S.sfx-0.1)*10)/10);AU.applyVol();saveSettings();sfx('pistol')}});
-  R.push({l:'難易度',r:DIFF[dk].n,d:'ゲーム中いつでも変更できます。ゾンビのHP・攻撃力・出現数、アイテム入手量、ボスと襲撃の強さが変わります。ストーリーとセーブデータはそのまま引き継がれます。',act:()=>{const i=(DIFF_KEYS.indexOf(dk)+1)%4;if(G){G.diff=DIFF_KEYS[i];msg('難易度を「'+DIFF[G.diff].n+'」に変更した','#fc6')}S.diff=DIFF_KEYS[i];saveSettings()}});
+  R.push({l:'難易度',r:DIFF[dk].n,d:'ゲーム中いつでも変更できます。ゾンビのHP・攻撃力・出現数、アイテム入手量、ボスと襲撃の強さが変わります。ストーリーとセーブデータはそのまま引き継がれます。<br>「超超難しい」ではさらに、ゾンビの足が速くなり、気付かれやすくなり、一度に出てくる数の上限も増えます。',act:()=>{const i=(DIFF_KEYS.indexOf(dk)+1)%DIFF_KEYS.length;if(G){G.diff=DIFF_KEYS[i];msg('難易度を「'+DIFF[G.diff].n+'」に変更した','#fc6')}S.diff=DIFF_KEYS[i];saveSettings()}});
   for(const a in DEFAULT_KEYS)R.push({l:'キー：'+ACTION_NAMES[a],r:'<span class="key">'+keyName(S.keys[a])+'</span>',d:'［Enter］を押してから、割り当てたいキーを押してください（Escでキャンセル）',act:()=>{UI.waitKey=a;UI.render();Input.rebind=code=>{UI.waitKey=null;if(code!=='Escape'){for(const o in S.keys)if(S.keys[o]===code&&o!==a)S.keys[o]=S.keys[a];S.keys[a]=code;saveSettings()}setTimeout(()=>UI.render(),0)}}});
   R.push({l:'キー設定を初期化',r:'',d:'すべてのキーを初期設定に戻します。',act:()=>{S.keys=Object.assign({},DEFAULT_KEYS);saveSettings()}});
   R.push({l:'操作説明',r:'',d:HELP_HTML});help=UI.waitKey?'<b style="color:#fc6">割り当てるキーを押してください…</b>':'矢印キーは常に移動に使えます'}
