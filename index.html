@@ -2,13 +2,15 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hQddzdzTJhwU2d9pnGn+8EC2Nq2CnLrZquKOCPwRUxg=' 'sha256-AZB8zhuN/sFp4NCCVUFQebxONiVz8nhqF2q9y9dXtYU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; manifest-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ZOMBIE APOCALYPSE</title>
 <meta name="description" content="崩壊した日本を舞台にしたブラウザで遊べる2Dドット絵ゾンビサバイバルRPG。武器収集・仲間・基地防衛・乗り物・戦闘メカ。">
 <meta name="theme-color" content="#7a1410">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADaklEQVR4Xu2az2sTQRTHs1pjG4tojcUf2DaCUA/GKOhBEMSDhx6FtmAPggcRCViiiKdSPKlgqBKkSBB78KAFDx568CD+BTbm0oJg2ooiNf4gSNEkNuLMPMtO9mVmu5PDZt/nMt3d+fF23nfevJ3UCiE8iHbVsGd+5HLxm+Vk9wY/voxJ6mbl3o7tLeV5mStfv9vemRQAM3S3xT0vc1UogRRwu8ufa3443usYC5/mFx3vYwReAW3VkL+C/ki8jzmzN8FLmWFx40l+QUsJpICqTwRw/nBjzwOgjBFxY+ptYyWQAipaK8W/qN6PFNDsGJAp//Ikn2S43VN71fuRApqVB0yWfzPP9ezZ5smDmU8/WPtqrsDKpOgNywMWczzqZ0R9FaQA1RpxS7ZixvMAKGgSlDDLlTCKGDYhnutCCqjqTpWCx5qeHxw7a+tp+uZzVde2WJKVlOAVUoAqU1ovsqe/pJ45diXXw5CVYspuUkC1ZvZzcDR7iTnx49KyzZk700PsGpQA17okhhKs6tLEa1aaspsUYGoXwBhPz9gejSuUUFc/NeDYtSm7SQGmM0GZqQWey8tgMQCrL2PKblKAqbWEUbh/Dn3mhG59U3aTAiqG8wBd3s2/t1U90L9ftynDlN2kAFNrCWP64iMtz+ZCPMOTGXx4gfKAZtL0PAB4Nc89fLr/FCtV1yooDzCEdgx4U/vjOORRayO7f8LaxMrUwC1Wpmdu2OqD5wHVtQpTsYt2Aa/f1ar2WBTXBfKFF+Ic4HiojTVVjZsPrTYcIi58H3gFWCcjnVpHQnNiRs90h9nMvlwus/IgMoezYpVmtvJfhgp37KfBKmLX+WlxssS/JtuRcbDxwV4MaBd4BWjvAgB4HsCi8SGxVoG9Pd3sT/msUAbWfEw8wDyvGh+QFSu3C7wCrGMdPAYUrMZREyNW05vDOcvdzg2x41qphI79D2x81ftAOz3rWxjrSMcWpoAPltZmUMe+muO/4RtjvXapALsDr4C1r0HhSCxqYqg8tHvVo0I8NseAr0lSgPwrq7zPe8XUr7hulakC7CIFuD1ZcesJt/1jmFYmxQCB1bc5whKAn/xgxzidzgdJ2ni1C1Ms2BX4GPB/l41GuBKCQnFlhb07KUD2+K5wayvhc5l7HiAFYGs+2mJKKEqeJwUI/gINdSDSDVN0RwAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<link rel="manifest" href="manifest.webmanifest" onerror="this.remove()">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#ddd;
  font-family:"DotGothic16","Osaka-Mono","MS Gothic","Hiragino Kaku Gothic ProN","Noto Sans Mono CJK JP",monospace;user-select:none}
@@ -190,6 +192,10 @@ window.addEventListener('keyup',e=>{Input.held[e.code]=false});
 window.addEventListener('blur',()=>{Input.held={}});
 window.addEventListener('mousedown',()=>AU.unlock());
 let RIN=null;
+// 外から来た文字列・色を安全な形にそろえる
+function safeCol(c){return typeof c==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:'#ddd'}
+function cleanStr(s,n){return String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff<>&"'`]/g,'').slice(0,n||40)}
+const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
 function act(a){if(RIN)return !!RIN.h[a];const k=S.keys[a];if(k&&Input.held[k])return true;const f=FIXED[a];if(f)for(const c of f)if(Input.held[c])return true;return false}
 function actP(a){if(RIN)return !!RIN.p[a];const k=S.keys[a];if(k&&Input.pressed[k])return true;const f=FIXED[a];if(f)for(const c of f)if(Input.pressed[c])return true;return false}
 function keyP(c){return !!Input.pressed[c]}
@@ -248,7 +254,7 @@ const SFX={
  stomp(){AU.tone(70,.18,'sine',.3,.5);AU.noise(.12,.25,300)},
  thunder(){AU.noise(1.6,.7,350)},
 };
-function sfx(n){if(NET.mode==='host'&&SFX[n])NET.ev.push(n);if(!AU.ok||!SFX[n])return;const t=performance.now();if(AU.last[n]&&t-AU.last[n]<35)return;AU.last[n]=t;try{SFX[n]()}catch(e){}}
+function sfx(n){if(!own(SFX,n))return;if(NET.mode==='host')NET.ev.push(n);if(!AU.ok||!SFX[n])return;const t=performance.now();if(AU.last[n]&&t-AU.last[n]<35)return;AU.last[n]=t;try{SFX[n]()}catch(e){}}
 
 const Music={track:null,step:0,next:0,timer:null,
  tracks:{
@@ -1996,25 +2002,29 @@ function drawMech07FB(v,X,Y){m7SpritesFB();const occ=G.p.veh===v;const CX=v.x-X,
  if(v.hp<v.maxHp*0.35&&rand()<0.25)G.parts.push({x:v.x,y:v.y-30,vx:(rand()-.5)*8,vy:-18,t:1.2,col:rand()<.3?'#ff8a20':'#2a2a2a',size:2});
  if(v.hp<v.maxHp*0.999&&!occ)hpBar(X,Y-62,v.hp/v.maxHp,24)}
 // ================= オンライン協力プレイ（PeerJS／ホストが世界を計算） =================
-const NET={mode:null,code:'',name:'',tr:null,conns:new Map(),remotes:new Map(),nextRid:1,ev:[],bn:null,snapT:0,inT:0,fullT:0,rid:null,status:'',lastRecv:0,joined:false,pend:[],oth:new Map(),zmap:new Map(),vmap:new Map(),mh:100,placed:false};
+const NET={mode:null,code:'',name:'',tr:null,conns:new Map(),remotes:new Map(),nextRid:1,ev:[],bn:null,snapT:0,inT:0,fullT:0,rid:null,status:'',lastRecv:0,joined:false,pend:[],oth:new Map(),zmap:new Map(),vmap:new Map(),mh:100,placed:false,banned:new Set(),locked:false};
+const NET_VER=2;
 try{NET.name=localStorage.getItem('za_name')||''}catch(e){}
 const NCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const NPAL=['#3a6ea8','#c03030','#30a050','#d0a020','#8040c0'];
-function netCode(){let s='';for(let i=0;i<5;i++)s+=NCH[Math.floor(Math.random()*NCH.length)];return s}
+function netCode(){const a=new Uint8Array(8);crypto.getRandomValues(a);let s='';for(const x of a)s+=NCH[x%NCH.length];return s}
 function netAvailable(){return typeof Peer!=='undefined'&&!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)}
 
 // ---------- 通信路（PeerJS、テスト用に同じブラウザ内のBroadcastChannelも） ----------
 function mkTransport(code,isHost,h){
  if(code.startsWith('LOCAL')){const bc=new BroadcastChannel('za-net-'+code);const me=isHost?'host':'g'+Math.random().toString(36).slice(2,8);
-  const tr={local:1,me,send(to,d){bc.postMessage({from:me,to,d})},close(){try{bc.close()}catch(e){}}};
-  bc.onmessage=e=>{const m=e.data;if(m.to!==me&&m.to!=='*')return;if(isHost&&!NET.conns.has(m.from))NET.conns.set(m.from,{id:m.from});h.data(m.from,m.d)};
+  const tr={local:1,me,send(to,d){bc.postMessage({from:me,to,d})},close(){try{bc.close()}catch(e){}},drop(id){NET.conns.delete(id)}};
+  bc.onmessage=e=>{const m=e.data;if(!m||(m.to!==me&&m.to!=='*'))return;if(isHost&&!NET.conns.has(m.from)){if(NET.locked||NET.banned.has(m.from)){bc.postMessage({from:me,to:m.from,d:{t:NET.locked?'locked':'kick'}});return}NET.conns.set(m.from,{id:m.from})}h.data(m.from,m.d)};
   setTimeout(()=>{h.open();if(!isHost)h.connected('host')},60);return tr}
  if(typeof Peer==='undefined'){setTimeout(()=>h.error('通信ライブラリを読み込めませんでした'),0);return {send(){},close(){}}}
  const peer=isHost?new Peer('zaco-'+code,{debug:0}):new Peer({debug:0});
- const tr={peer,send(to,d){const list=to==='*'?[...NET.conns.values()]:[NET.conns.get(to)];for(const c of list)if(c&&c.conn&&c.conn.open){try{c.conn.send(d)}catch(e){}}},close(){try{peer.destroy()}catch(e){}}};
+ const tr={peer,send(to,d){const list=to==='*'?[...NET.conns.values()]:[NET.conns.get(to)];for(const c of list)if(c&&c.conn&&c.conn.open){try{c.conn.send(d)}catch(e){}}},close(){try{peer.destroy()}catch(e){}},drop(id){const c=NET.conns.get(id);NET.conns.delete(id);if(c&&c.conn)setTimeout(()=>{try{c.conn.close()}catch(e){}},300)}};
  const wire=(id,conn)=>{conn.on('data',d=>h.data(id,d));conn.on('close',()=>h.closed(id));conn.on('error',()=>h.closed(id))};
  peer.on('open',()=>{h.open();if(!isHost){const conn=peer.connect('zaco-'+code,{serialization:'json',reliable:true});NET.conns.set('host',{id:'host',conn});conn.on('open',()=>h.connected('host'));wire('host',conn)}});
- if(isHost)peer.on('connection',conn=>{NET.conns.set(conn.peer,{id:conn.peer,conn});wire(conn.peer,conn)});
+ if(isHost)peer.on('connection',conn=>{const id=conn.peer;
+  if(NET.locked||NET.banned.has(id)||NET.conns.size>=6||conn.serialization!=='json'){conn.on('open',()=>{try{conn.send({t:NET.banned.has(id)?'kick':NET.locked?'locked':'full'})}catch(e){}setTimeout(()=>{try{conn.close()}catch(e){}},300)});return}
+  NET.conns.set(id,{id,conn,t0:performance.now()});wire(id,conn);
+  setTimeout(()=>{if(NET.conns.has(id)&&!NET.remotes.has(id)){NET.conns.delete(id);try{conn.close()}catch(e){}}},10000)});
  peer.on('error',e=>{const t=e&&e.type;h.error(t==='peer-unavailable'?'そのルームコードのホストが見つかりません':t==='unavailable-id'?'コードが重複しました。もう一度お試しください':t==='network'||t==='server-error'||t==='socket-error'?'インターネットに接続できません':'通信エラー（'+(t||e)+'）')});
  peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}});
  return tr}
@@ -2024,20 +2034,25 @@ function netHost(){if(NET.mode||!G||G.net)return;if(!netAvailable()){msg('オン
  NET.mode='host';NET.code=(window.ZA_LOCAL?'LOCAL':'')+netCode();NET.status='ルームを準備中…';NET.remotes.clear();NET.conns.clear();
  NET.tr=mkTransport(NET.code,true,{open(){NET.status='参加者を待っています';banner('ルームコード '+NET.code,'#8cf','友達は タイトル →「ONLINE（参加する）」でこのコードを入力',6);msg('オンライン：ルームを作りました。コード「'+NET.code+'」を友達に伝えよう','#8cf');if(UI.menuOpen)UI.render()},connected(){},
   data:(from,d)=>hostRecv(from,d),closed:from=>hostDrop(from),error(m){msg('オンライン：'+m,'#f88');netStop(true);if(UI.menuOpen)UI.render()}})}
-function hostRecv(from,d){if(!d||!d.t||!G)return;
- if(d.t==='hello'){if(NET.remotes.has(from))return;if(NET.remotes.size>=3){NET.tr.send(from,{t:'full'});return}
-  const rid=NET.nextRid++;const p=G.p;let weps=(Array.isArray(d.weps)?d.weps:[]).filter(w=>w&&WD[w.wid]).slice(0,4).map(w=>{const x=mkWeapon(w.wid,clamp(w.rar|0,0,4));if(w.up)x.up={dmg:clamp(w.up.dmg|0,0,5),rate:clamp(w.up.rate|0,0,5),reload:clamp(w.up.reload|0,0,5)};x.mag=NOAMMO(WD[x.wid].cat)?0:wstats(x).mag;return x});
+const IN_KEYS=['u','d','l','r','a','sh'],EDGES=['sw','rl','it','hl'];
+// 参加者から届くデータは信用せず、形・量・回数をすべて確かめる
+function hostRecv(from,d){if(!G||NET.mode!=='host'||!d||typeof d!=='object'||Array.isArray(d)||typeof d.t!=='string')return;
+ const c=NET.conns.get(from);if(c){const now=performance.now();if(!c.rw||now-c.rw>1000){c.rw=now;c.rn=0}if(++c.rn>90){netKick(from,'送信が多すぎるため切断しました');return}}
+ if(d.t==='hello'){if(NET.remotes.has(from))return;if(NET.locked){NET.tr.send(from,{t:'locked'});return}if(NET.remotes.size>=3){NET.tr.send(from,{t:'full'});return}
+  if(d.v!==NET_VER){NET.tr.send(from,{t:'ver'});return}
+  const rid=NET.nextRid++;const p=G.p;let weps=(Array.isArray(d.weps)?d.weps.slice(0,6):[]).filter(w=>w&&typeof w.wid==='string'&&own(WD,w.wid)).slice(0,4).map(w=>{const x=mkWeapon(w.wid,clamp(w.rar|0,0,4));if(w.up&&typeof w.up==='object')x.up={dmg:clamp(w.up.dmg|0,0,5),rate:clamp(w.up.rate|0,0,5),reload:clamp(w.up.reload|0,0,5)};x.mag=NOAMMO(WD[x.wid].cat)?0:wstats(x).mag;return x});
   if(!weps.length)weps=[mkWeapon('p9',0),mkWeapon('mbat',0)];const lvl=clamp(d.lvl|0||1,1,99);
-  const R={rid,from,name:String(d.name||'プレイヤー').slice(0,10),x:p.x+14,y:p.y+10,r:5,lvl,maxHp:100+(lvl-1)*8,hp:0,face:Math.PI/2,anim:0,moving:false,weps,cur:0,atkCd:0,reloading:0,reloadMax:1,st:'ok',downT:0,inp:{},edge:{},swingT:0,swingMax:.2,recoil:0,pal:rid%NPAL.length||1,iv:0,flash:0,healCd:0,skills:{},veh:null,poison:0};R.hp=R.maxHp;
+  const R={rid,from,name:cleanStr(d.name,10)||'プレイヤー',x:p.x+14,y:p.y+10,r:5,lvl,maxHp:100+(lvl-1)*8,hp:0,face:Math.PI/2,anim:0,moving:false,weps,cur:0,atkCd:0,reloading:0,reloadMax:1,st:'ok',downT:0,inp:{},edge:{},swingT:0,swingMax:.2,recoil:0,pal:rid%NPAL.length||1,iv:0,flash:0,healCd:0,skills:{},veh:null,poison:0};R.hp=R.maxHp;
   if(boxHit(R.x,R.y,5,1)){R.x=p.x;R.y=p.y}NET.remotes.set(from,R);NET.status=NET.remotes.size+'人が参加中';
   NET.tr.send(from,{t:'welcome',rid,seed:G.seed,diff:G.diff,bases:G.bases.map(b=>({id:b.id,bid:b.b,n:b.n})),labOpen:G.flags.labOpen?1:0,claimed:G.claimed});
   banner(R.name+'が参加した！','#8cf','',2.5);msg('オンライン：'+R.name+'が参加しました（'+NET.remotes.size+'/3）','#8cf');sfx('levelup');NET.fullT=0;if(UI.menuOpen)UI.render();return}
  const R=NET.remotes.get(from);if(!R)return;
- if(d.t==='in'){R.inp=d.k||{};if(Array.isArray(d.e))for(const k of d.e)R.edge[k]=true}
+ if(d.t==='in'){const k=d.k&&typeof d.k==='object'?d.k:{};const inp={};for(const n of IN_KEYS)inp[n]=k[n]===1||k[n]===true?1:0;R.inp=inp;if(Array.isArray(d.e))for(const e of d.e.slice(0,8))if(EDGES.includes(e))R.edge[e]=true}
  else if(d.t==='bye')hostDrop(from)}
-function hostDrop(from){const R=NET.remotes.get(from);NET.conns.delete(from);if(!R)return;if(R.veh){R.veh.driver=null;R.veh.spd=0;R.veh.vx=0;R.veh.vy=0}NET.remotes.delete(from);NET.status=NET.remotes.size?NET.remotes.size+'人が参加中':'参加者を待っています';msg('オンライン：'+R.name+'が退出しました','#aaa');if(UI.menuOpen)UI.render()}
+function hostDrop(from){const R=NET.remotes.get(from);if(NET.tr&&NET.tr.drop)NET.tr.drop(from);else NET.conns.delete(from);if(!R)return;if(R.veh){R.veh.driver=null;R.veh.spd=0;R.veh.vx=0;R.veh.vy=0}NET.remotes.delete(from);NET.status=NET.remotes.size?NET.remotes.size+'人が参加中':'参加者を待っています';msg('オンライン：'+R.name+'が退出しました','#aaa');if(UI.menuOpen)UI.render()}
+function netKick(from,why){if(NET.mode!=='host'||!NET.tr)return;NET.banned.add(from);NET.tr.send(from,{t:'kick',x:why||''});const R=NET.remotes.get(from);hostDrop(from);NET.locked=true;NET.status='参加を締め切りました';if(R)msg('オンライン：'+R.name+'をルームから外し、参加の受付を締め切りました','#fc6')}
 function netStop(silent){if(NET.mode==='host'&&NET.tr){NET.tr.send('*',{t:'bye'});setTimeout(()=>{try{NET.tr&&NET.tr.close()}catch(e){}},200)}
- NET.mode=null;NET.remotes.clear();NET.conns.clear();NET.status='';if(!silent&&G)msg('オンライン：ルームを閉じました','#aaa')}
+ NET.mode=null;NET.remotes.clear();NET.conns.clear();NET.banned.clear();NET.locked=false;NET.status='';if(!silent&&G)msg('オンライン：ルームを閉じました','#aaa')}
 function updRemotes(dt){const p=G.p;
  for(const R of NET.remotes.values()){R.flash=Math.max(0,R.flash-dt);R.iv-=dt;R.healCd-=dt;R.swingT=Math.max(0,R.swingT-dt);R.recoil=Math.max(0,R.recoil-dt*20);const ed=R.edge;R.edge={};
   if(R.st==='down'){R.downT+=dt;if(R.downT>30){R.st='ok';R.hp=R.maxHp*0.5;msg(R.name+'が自力で起き上がった','#8f8')}continue}
@@ -2079,21 +2094,23 @@ function hostSnap(){const p=G.p;const Rn=Math.round;const cw=curW();
 
 // ---------- 参加者（ゲスト） ----------
 function localSaveChar(){try{const d=JSON.parse(localStorage.getItem(SKEY));const ws=d.p.slots.map(u=>d.p.weps.find(w=>w&&w.u===u)).filter(w=>w&&WD[w.wid]).map(w=>({wid:w.wid,rar:w.rar,up:w.up}));return {weps:ws.length?ws:[{wid:'p9',rar:0},{wid:'mbat',rar:0}],lvl:d.p.lvl||1}}catch(e){return {weps:[{wid:'p9',rar:0},{wid:'mbat',rar:0}],lvl:1}}}
-function netJoin(code,name){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!code){UI.titleErr='ルームコードを入力してください';UI.titleRender();return}
+function netJoin(code,name){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);name=cleanStr(name,10).trim()||'プレイヤー';if(!code){UI.titleErr='ルームコードを入力してください';UI.titleRender();return}
  if(!netAvailable()&&!code.startsWith('LOCAL')){UI.titleErr='オンラインはGitHub Pages版（インターネット接続あり）で遊べます';UI.titleRender();return}
  NET.mode='guest';NET.code=code;NET.name=name;NET.joined=false;NET.placed=false;NET.oth.clear();NET.zmap.clear();NET.vmap.clear();NET.pend=[];UI.titleErr='接続中…（ルーム '+code+'）';UI.titleRender();
- NET.tr=mkTransport(code,false,{open(){},connected(){const sv=localSaveChar();NET.tr.send('host',{t:'hello',name,weps:sv.weps,lvl:sv.lvl})},data:(f,d)=>guestRecv(d),closed(){netLeave('ホストとの接続が切れました')},error(m){netLeave(m)}});
+ NET.tr=mkTransport(code,false,{open(){},connected(){const sv=localSaveChar();NET.tr.send('host',{t:'hello',v:NET_VER,name,weps:sv.weps,lvl:sv.lvl})},data:(f,d)=>guestRecv(d),closed(){netLeave('ホストとの接続が切れました')},error(m){netLeave(m)}});
  clearTimeout(NET.joinTimer);NET.joinTimer=setTimeout(()=>{if(NET.mode==='guest'&&!NET.joined)netLeave('接続できませんでした（ルームコードを確認してください）')},20000)}
 function netLeave(reason){const wasGuest=NET.mode==='guest';if(wasGuest&&NET.tr){NET.tr.send('host',{t:'bye'});const t=NET.tr;setTimeout(()=>{try{t.close()}catch(e){}},150)}
  clearTimeout(NET.joinTimer);NET.mode=null;NET.joined=false;NET.conns.clear();NET.tr=null;
  if(wasGuest){if(G&&G.net==='guest'){G=null;toTitle()}UI.titleErr=reason||'';UI.titleRender()}}
-function guestRecv(d){if(!d||!d.t)return;NET.lastRecv=performance.now();
+function guestRecv(d){if(!d||typeof d!=='object'||typeof d.t!=='string')return;NET.lastRecv=performance.now();
+ if(d.t==='kick'){netLeave('ホストにルームから外されました');return}if(d.t==='locked'){netLeave('このルームは参加を締め切っています');return}if(d.t==='ver'){netLeave('ホストとゲームのバージョンが違います。ページを再読み込みしてください');return}
  if(d.t==='full'){netLeave('ルームが満員です（ホスト＋3人まで）');return}
- if(d.t==='welcome'){clearTimeout(NET.joinTimer);NET.joined=true;NET.rid=d.rid;guestStartWorld(d);return}
+ if(d.t==='welcome'){if(NET.joined||!Number.isFinite(d.rid)||!Number.isFinite(d.seed))return;clearTimeout(NET.joinTimer);NET.joined=true;NET.rid=d.rid;try{guestStartWorld(d)}catch(e){netLeave('ホストから届いたデータを読み込めませんでした')}return}
  if(d.t==='bye'){netLeave('ホストがルームを閉じました');return}
- if(d.t==='s'&&G&&G.net==='guest')guestApply(d);if(d.t==='m'&&G&&G.net==='guest')msg(String(d.x).slice(0,80),d.c)}
+ if(d.t==='s'&&G&&G.net==='guest'){try{guestApply(d)}catch(e){NET.badSnap=(NET.badSnap||0)+1;if(NET.badSnap>60)netLeave('ホストから届いたデータが壊れていたため切断しました')}}
+ if(d.t==='m'&&G&&G.net==='guest')msg(cleanStr(d.x,80),safeCol(d.c))}
 function guestStartWorld(d){G=freshState(d.seed);G.diff=DIFF[d.diff]?d.diff:'normal';G.net='guest';genWorld(d.seed);buildCGrid();
- for(const b of d.bases||[]){const bb=W.buildings[b.bid];if(bb)createBase(b.id,bb,b.n)}G.claimed=d.claimed||{};if(d.labOpen){G.flags.labOpen=1;openLabDoor()}
+ for(const b of (Array.isArray(d.bases)?d.bases:[]).slice(0,20)){if(!b||!Number.isInteger(b.bid))continue;const bb=W.buildings[b.bid];if(bb)createBase(cleanStr(b.id,20),bb,cleanStr(b.n,20))}G.claimed=d.claimed&&typeof d.claimed==='object'&&!Array.isArray(d.claimed)?d.claimed:{};if(d.labOpen){G.flags.labOpen=1;openLabDoor()}
  const sv=localSaveChar();G.p.weps=sv.weps.map(w=>{const x=mkWeapon(w.wid,w.rar|0);if(w.up)x.up=w.up;return x});G.p.slots=G.p.weps.map(w=>w.u).concat([null,null,null,null]).slice(0,4);G.p.lvl=sv.lvl;G.p.st='ok';
  G.others=[];G.mode='play';showGame();closeOverlay();UI.titleErr='';msg('オンライン：ホストの世界に参加しました','#8cf');banner('協力プレイ','#8cf','ホストと一緒に生き残れ！',3);Music.play('explore')}
 function guestApply(s){const p=G.p;G.time=s.tm;G.wx.type=s.wx;if(s.main)G.main=s.main;NET.hostMode=s.hm;
@@ -2110,7 +2127,7 @@ function guestApply(s){const p=G.p;G.time=s.tm;G.wx.type=s.wx;if(s.main)G.main=s
  G.pk=s.pk.map(k=>k[2][0]==='#'?{x:k[0],y:k[1],w:(()=>{const [r,wid]=k[2].slice(1).split(':');return {wid:WD[wid]?wid:'p9',rar:+r||0,up:{dmg:0,rate:0,reload:0},mods:{}}})(),q:1,t:0}:{x:k[0],y:k[1],id:ITEMS[k[2]]?k[2]:'scrap',q:1,t:0});
  const old=new Map(G.roster.map(c=>[c.sid,c]));G.roster=s.cm.filter(c=>SURV_BY[c[0]]).map(c=>{const o=old.get(c[0])||{x:c[2],y:c[3]};return Object.assign(o,{sid:c[0],n:SURV_BY[c[0]].n,job:c[1],tx:c[2],ty:c[3],face:c[4],anim:c[5],hp:c[6],maxHp:c[7],st:c[8],riding:!!c[9],lvl:c[10],inParty:true,flash:0,r:5})});
  G.hz=s.hz.map(h=>({x:h[0],y:h[1],r:h[2],t:1,dps:0}));
- for(const e of s.ev||[])sfx(e);if(s.bn)banner(s.bn[0],s.bn[1],s.bn[2],s.bn[3]||3);
+ for(const e of (Array.isArray(s.ev)?s.ev:[]).slice(0,12))if(typeof e==='string')sfx(e);if(Array.isArray(s.bn))banner(cleanStr(s.bn[0],40),safeCol(s.bn[1]),cleanStr(s.bn[2],60),Math.min(6,+s.bn[3]||3));
  if(s.st){G.smap=new Map();G.sgrid.fill(0);for(const a of s.st){const st={id:a[0],type:a[1],tx:a[2],ty:a[3],x:(a[2]+.5)*TS,y:(a[3]+.5)*TS,hp:a[4],maxHp:a[5],lvl:a[6],ang:a[7],base:a[8],flash:0,cd:0};G.smap.set(st.id,st);G.sgrid[a[3]*MW+a[2]]=st.id}}
  if(s.lo)G.looted=new Set(s.lo);if(s.sv)for(const k in s.sv)if(G.surv[k])G.surv[k].st=s.sv[k];if(s.lab&&!G.flags.labOpen){G.flags.labOpen=1;openLabDoor()}if(s.dr)G.drops=s.dr.map(d=>({x:d[0],y:d[1]}))}
 function updateGuest(dt){const p=G.p;G.clock+=dt;
@@ -2215,10 +2232,11 @@ function rowsFor(){const p=G?G.p:null;const R=[];let title='',help='',extra='';
   R.push({l:'タイトルへ戻る',r:'',d:'セーブしていない進行は失われます。',act:()=>{closeOverlay();toTitle()}});
   help='プレイ時間 '+Math.floor(G.stats.time/60)+'分　撃破数 '+G.stats.kills+'　ボス撃破 '+G.stats.bosses}
  else if(tab==='online'){title='オンライン協力プレイ';const av=netAvailable();
-  if(!NET.mode){R.push({l:'<b>ホストになる</b>（この世界に最大3人まで招待）',r:'',dis:!av,d:av?'ルームコードが発行されます。友達はタイトル画面の「ONLINE（参加する）」でコードを入力すると、あなたの世界に参加できます。ゲームの計算はあなたのパソコンで行います。':'オンラインはGitHub Pages版（インターネット接続あり）で遊べます。',act:()=>{netHost();UI.render()}});
-   R.push({l:'あなたの名前',r:esc(NET.name||'（未設定）'),d:'ほかのプレイヤーに表示される名前です。［Enter］で変更',act:()=>{const n=window.prompt('名前（10文字まで）',NET.name||'');if(n!=null){NET.name=n.trim().slice(0,10);try{localStorage.setItem('za_name',NET.name)}catch(e){}}}})}
-  else if(NET.mode==='host'){R.push({l:'ルームコード：<b style="color:#8cf;font-size:18px;letter-spacing:3px">'+esc(NET.code)+'</b>',r:esc(NET.status),d:'このコードを友達に伝えてください。友達はタイトル画面の「ONLINE（参加する）」で入力します。'});
-   for(const R2 of NET.remotes.values())R.push({l:'参加中：'+esc(R2.name)+'　<span class="small">Lv'+R2.lvl+'</span>',r:R2.st==='down'?'ダウン中':'HP '+Math.ceil(R2.hp)+'/'+R2.maxHp,d:'武器：'+R2.weps.map(w=>esc(wName(w))).join('、')});
+  if(!NET.mode){R.push({l:'<b>ホストになる</b>（この世界に最大3人まで招待）',r:'',dis:!av,d:av?'ルームコードが発行されます。友達はタイトル画面の「ONLINE（参加する）」でコードを入力すると、あなたの世界に参加できます。ゲームの計算はあなたのパソコンで行います。オンラインでは参加者どうしが直接つながるため、知っている友達とだけ遊んでください。':'オンラインはGitHub Pages版（インターネット接続あり）で遊べます。',act:()=>{netHost();UI.render()}});
+   R.push({l:'あなたの名前',r:esc(NET.name||'（未設定）'),d:'ほかのプレイヤーに表示される名前です。［Enter］で変更',act:()=>{const n=window.prompt('名前（10文字まで）',NET.name||'');if(n!=null){NET.name=cleanStr(n,10).trim();try{localStorage.setItem('za_name',NET.name)}catch(e){}}}})}
+  else if(NET.mode==='host'){R.push({l:'ルームコード：<b style="color:#8cf;font-size:18px;letter-spacing:3px">'+esc(NET.code)+'</b>',r:esc(NET.status),d:'このコードは一緒に遊ぶ友達にだけ伝えてください（SNSなどに書かないでね）。友達はタイトル画面の「ONLINE（参加する）」で入力します。'});
+   for(const R2 of NET.remotes.values()){const from=R2.from;R.push({l:'参加中：'+esc(R2.name)+'　<span class="small">Lv'+R2.lvl+'</span>',r:R2.st==='down'?'ダウン中':'HP '+Math.ceil(R2.hp)+'/'+R2.maxHp,d:'武器：'+R2.weps.map(w=>esc(wName(w))).join('、')+'<br>［X］この人をルームから外す（同時に参加の受付も締め切ります）',alt:()=>{netKick(from,'');UI.render()}})}
+   R.push({l:'参加の受付',r:NET.locked?'<span style="color:#f88">締め切り中</span>':'受付中',d:'締め切ると、新しい人はコードを知っていても参加できません。全員そろったら締め切るのがおすすめです。［Enter］切り替え',act:()=>{NET.locked=!NET.locked;NET.status=NET.locked?'参加を締め切りました':(NET.remotes.size?NET.remotes.size+'人が参加中':'参加者を待っています');UI.render()}});
    R.push({l:'ルームを閉じる',r:'',d:'参加者は全員タイトルに戻ります。',act:()=>{netStop();UI.render()}})}
   else{R.push({l:'参加中のルーム：<b style="color:#8cf">'+esc(NET.code)+'</b>',r:'',d:'ホストの世界で一緒に戦っています。セーブはホストが行います。'});R.push({l:'ルームから抜けてタイトルへ',r:'',d:'',act:()=>{closeOverlay();netLeave('ルームから抜けました')}})}
   help='協力プレイ：参加者は自分のセーブデータの装備で参加します（弾は無限・Fで応急処置）。倒れた仲間は近くで［E］で助け起こせます'}
@@ -2307,8 +2325,8 @@ function hudUpdate(dt){UI.hudT-=dt;if(UI.hudT>0)return;UI.hudT=0.1;const p=G.p;c
  $('healT').innerHTML='包帯×'+(G.inv.bandage||0)+'　救急箱×'+(G.inv.medkit||0)+'　回復薬×'+(G.inv.potion||0)+'　<span class="key">'+keyName(S.keys.heal)+'</span>';
  const pt=party();$('hudBR').style.display=pt.length?'':'none';$('comps').innerHTML=pt.map(c=>'<div class="cm">'+esc(c.n)+' <span class="small">'+JOBS[c.job]+' Lv'+c.lvl+(c.st==='down'?' <span style="color:#f66">ダウン</span>':'')+'</span><div class="bar"><i style="width:'+(c.hp/c.maxHp*100)+'%;background:'+(c.st==='down'?'#666':'#4c8')+'"></i></div></div>').join('');
  let pr='';if(guest){if(p.st==='down')pr='<span style="color:#f88">ダウン中…仲間に助け起こしてもらおう（あと'+(NET.downLeft|0)+'秒で自動で起き上がる）</span>';else{const l=guestInteractLabel();if(l)pr='<span class="key">'+keyName(S.keys.interact)+'</span> '+esc(l)}}else if(G.mode==='play'){const it=getInteract();if(it)pr='<span class="key">'+keyName(S.keys.interact)+'</span> '+esc(it.l)}$('prompt').innerHTML=pr;
- $('log').innerHTML=G.log.map(m=>'<div style="color:'+m.col+';opacity:'+Math.min(1,m.life)+'">'+esc(m.t)+'</div>').join('');
- const bn=G.banner;$('banner').innerHTML=bn?'<div style="color:'+bn.col+';opacity:'+Math.min(1,bn.life*2)+'">'+esc(bn.t)+(bn.sub?'<div class="sub" style="color:#eee">'+esc(bn.sub)+'</div>':'')+'</div>':'';
+ $('log').innerHTML=G.log.map(m=>'<div style="color:'+safeCol(m.col)+';opacity:'+Math.min(1,m.life)+'">'+esc(m.t)+'</div>').join('');
+ const bn=G.banner;$('banner').innerHTML=bn?'<div style="color:'+safeCol(bn.col)+';opacity:'+Math.min(1,bn.life*2)+'">'+esc(bn.t)+(bn.sub?'<div class="sub" style="color:#eee">'+esc(bn.sub)+'</div>':'')+'</div>':'';
  const B=G.boss&&!G.boss.dead?G.boss:null;$('bossbar').classList.toggle('hide',!B);if(B){const bd=BOSSES[B.boss];$('bossN').textContent=(B.elite?'【変異個体】':'')+bd.n+'　―'+bd.ttl+'―';$('bossB').style.width=(B.hp/B.maxHp*100)+'%';$('bossH').textContent=B.weakFound||(B.resist||0)>=6||G.clock-(B.born||(B.born=G.clock))>20?'弱点：'+bd.hint:'弱点を探せ…'}
  drawMini()}
 function drawMini(){if(!WPIX)return;const m=$('mini');const g=m.getContext('2d');const N=130,H=65;const img=g.createImageData(N,N);const u=new Uint32Array(img.data.buffer);const ox=Math.floor(G.p.x/TS)-H,oy=Math.floor(G.p.y/TS)-H;
